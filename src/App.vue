@@ -1,7 +1,9 @@
 <script setup>
   import { ref, watch } from 'vue'
   import { useDisplay } from 'vuetify'
+  import { useNotification } from '@/composables/useNotification.js'
 
+  const { notice } = useNotification()
   const { mdAndUp } = useDisplay()
   const drawer = ref(mdAndUp.value)
   const mainContent = ref(null)
@@ -58,6 +60,8 @@
         </v-container>
       </div>
     </v-main>
+
+    <v-snackbar v-model="notice.open">{{ notice.text }}</v-snackbar>
   </v-app>
 </template>
 
